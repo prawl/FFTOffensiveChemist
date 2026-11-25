@@ -42,7 +42,7 @@ have.
 | `[abilities]` | tools/patch_ability_names.py ability.en.nxd rebuild | PASS with the self-verify result, or FAIL |
 | `[icons]` | tools/recolor_icons.py grenade icon recolor | one line per icon written; WARN when a vanilla source is missing |
 | `[test]` | the shared gates (rulebook manifest, format, contract tests, temp leftovers) as reported by the pipeline | PASS or FAIL from the exit code |
-| `[deploy]` | BuildLinked.ps1 staging into the live mods folder | one summary line naming the destination; WARN if the game is running |
+| `[deploy]` | BuildLinked.ps1 staging into the live mods folder | one summary line naming the destination; WARN if the game is running, or if Reloaded does not have the mod enabled (or its config cannot be read) |
 | `[package]` | Publish.ps1 zip assembly | one line naming the zip and its size |
 
 ## Text rules

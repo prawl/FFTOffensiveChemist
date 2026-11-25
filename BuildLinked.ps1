@@ -67,6 +67,18 @@ try {
 
     Write-OcSay deploy "deployed $($xmls.Count) tables + $($tex.Count) icons to $dest." Green
     Write-OcSay deploy "restart the game to apply (tables, nxd, and icons load on restart)." Green
+
+    # Reloaded loads only the mods ticked for the game, and a deploy does not tick it.
+    $appCfg = Join-Path (Split-Path $modsDir -Parent) "Apps\fft_enhanced.exe\AppConfig.json"
+    try {
+        $enabled = (Get-Content $appCfg -Raw -Encoding UTF8 -ErrorAction Stop | ConvertFrom-Json).EnabledMods
+        if ($enabled -notcontains $modId) {
+            Write-OcSay deploy "WARN: $modId is deployed but not enabled in Reloaded. Tick it before you boot." Yellow
+        }
+    }
+    catch {
+        Write-OcSay deploy "WARN: could not read $appCfg, so the enabled check did not run." Yellow
+    }
 }
 catch {
     Write-Host "`n$_" -ForegroundColor Red
