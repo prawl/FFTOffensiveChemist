@@ -69,15 +69,17 @@ try {
     Write-OcSay deploy "restart the game to apply (tables, nxd, and icons load on restart)." Green
 
     # Reloaded loads only the mods ticked for the game, and a deploy does not tick it.
-    $appCfg = Join-Path (Split-Path $modsDir -Parent) "Apps\fft_enhanced.exe\AppConfig.json"
+    # All of it sits in the try, so a mods folder with no parent only warns.
     try {
-        $enabled = (Get-Content $appCfg -Raw -Encoding UTF8 -ErrorAction Stop | ConvertFrom-Json).EnabledMods
-        if ($enabled -notcontains $modId) {
+        $appCfg = Join-Path (Split-Path $modsDir -Parent) "Apps\fft_enhanced.exe\AppConfig.json"
+        $cfg = Get-Content $appCfg -Raw -Encoding UTF8 -ErrorAction Stop | ConvertFrom-Json
+        if ($null -eq $cfg -or $null -eq $cfg.PSObject.Properties['EnabledMods']) { throw "no EnabledMods list" }
+        if ($cfg.EnabledMods -notcontains $modId) {
             Write-OcSay deploy "WARN: $modId is deployed but not enabled in Reloaded. Tick it before you boot." Yellow
         }
     }
     catch {
-        Write-OcSay deploy "WARN: could not read $appCfg, so the enabled check did not run." Yellow
+        Write-OcSay deploy "WARN: could not read Reloaded's AppConfig.json beside $modsDir, so the enabled check did not run." Yellow
     }
 }
 catch {
