@@ -8,6 +8,11 @@ with a date and no hash.
 
 ## 1.2.0 cycle
 
+- [OC-21] SHIPPED 387f331 2026-11-25: a deploy now warns when Reloaded does not have the mod
+  ticked, so a fresh deploy can no longer sit unused with nothing said; it also warns when it
+  cannot read Reloaded's config. The same check Treasure Master's deploy carries. (Tech: the end
+  of BuildLinked.ps1 reads Reloaded\Apps\fft_enhanced.exe\AppConfig.json EnabledMods through
+  Write-OcSay deploy WARN lines; docs/LOGGING.md's deploy row names both warnings.)
 - [OC-18] SHIPPED bb6f60d 2026-11-03: the mod now builds under the same shared rulebook as the
   sibling mods, so a drifted rule copy, a malformed ledger, an unformatted test project or a
   leftover temp folder refuses to deploy or package, and the comment and style rules hold here
